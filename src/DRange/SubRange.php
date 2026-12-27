@@ -48,6 +48,9 @@ readonly class SubRange
         return null;
     }
 
+    /**
+     * @return list<SubRange>|null
+     */
     public function subtract(SubRange $range): ?array
     {
         if ($this->overlaps($range)) {

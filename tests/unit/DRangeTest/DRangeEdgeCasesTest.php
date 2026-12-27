@@ -5,33 +5,30 @@ use jrdev\DRange;
 
 class DRangeEdgeCasesTest extends \Codeception\Test\Unit
 {
-    /**
-     * @var \jrdev\UnitTester
-     */
-    protected $tester;
+    protected \jrdev\UnitTester $tester;
 
-    public function testAddInvalidRangeThrows()
+    public function testAddInvalidRangeThrows(): void
     {
         $drange = new DRange(1, 5);
         $this->expectException(\UnexpectedValueException::class);
         $drange->add(10, 5);
     }
 
-    public function testSubtractInvalidRangeThrows()
+    public function testSubtractInvalidRangeThrows(): void
     {
         $drange = new DRange(1, 5);
         $this->expectException(\UnexpectedValueException::class);
         $drange->subtract(10, 5);
     }
 
-    public function testIntersectInvalidRangeThrows()
+    public function testIntersectInvalidRangeThrows(): void
     {
         $drange = new DRange(1, 5);
         $this->expectException(\UnexpectedValueException::class);
         $drange->intersect(10, 5);
     }
 
-    public function testSelfAddAndSubtract()
+    public function testSelfAddAndSubtract(): void
     {
         $drange = (new DRange(1, 5))->add(10, 15);
         $drange->add($drange);

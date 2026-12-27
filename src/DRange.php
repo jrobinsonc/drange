@@ -3,12 +3,16 @@ namespace jrdev;
 
 class DRange implements \Countable
 {
-    protected $ranges;
-    protected $length;
+    /** @var list<DRange\SubRange> */
+    protected array $ranges;
+    protected int $length;
+    /** @var list<int> */
     private array $cumulativeLengths = [];
 
-    public function __construct($rangeA = null, $rangeB = null)
-    {
+    public function __construct(
+        int|DRange|DRange\SubRange|null $rangeA = null,
+        ?int $rangeB = null
+    ) {
         $this->ranges = [];
         $this->length = 0;
 
@@ -17,7 +21,7 @@ class DRange implements \Countable
         }
     }
 
-    public function __toString()
+    public function __toString(): string
     {
         return '[ ' . implode(', ', $this->ranges) . ' ]';
     }
@@ -27,7 +31,7 @@ class DRange implements \Countable
         return $this->length;
     }
 
-    protected function updateLength()
+    protected function updateLength(): void
     {
         $total = 0;
         $this->cumulativeLengths = [];
@@ -40,7 +44,10 @@ class DRange implements \Countable
         $this->length = $total;
     }
 
-    private function toSubRanges($rangeA, $rangeB = null): iterable
+    /**
+     * @return list<DRange\SubRange>
+     */
+    private function toSubRanges(int|DRange|DRange\SubRange $rangeA, ?int $rangeB = null): array
     {
         if ($rangeA instanceof DRange) {
             return $rangeA->ranges;
@@ -57,6 +64,9 @@ class DRange implements \Countable
         return [new DRange\SubRange($rangeA, $rangeB)];
     }
 
+    /**
+     * @param list<DRange\SubRange> $merged
+     */
     private function appendMerged(array &$merged, DRange\SubRange $subRange): void
     {
         $lastIndex = count($merged) - 1;
@@ -69,7 +79,7 @@ class DRange implements \Countable
         $merged[] = $subRange;
     }
 
-    public function add($rangeA, $rangeB = null)
+    public function add(int|DRange|DRange\SubRange $rangeA, ?int $rangeB = null): static
     {
         $merged = [];
         $index = 0;
@@ -95,6 +105,9 @@ class DRange implements \Countable
         return $this;
     }
 
+    /**
+     * @param list<DRange\SubRange> $result
+     */
     private function subtractAndEmitLeft(
         DRange\SubRange $current,
         DRange\SubRange $otherRange,
@@ -114,7 +127,7 @@ class DRange implements \Countable
         return $remainder;
     }
 
-    public function subtract($rangeA, $rangeB = null)
+    public function subtract(int|DRange|DRange\SubRange $rangeA, ?int $rangeB = null): static
     {
         $result = [];
         $index = 0;
@@ -153,7 +166,7 @@ class DRange implements \Countable
         return $this;
     }
 
-    public function index($position)
+    public function index(int $position): ?int
     {
         if ($position < 0 || $position >= $this->length) {
             return null;
@@ -178,7 +191,7 @@ class DRange implements \Countable
         return $subRange->low + ($position - $startPosition);
     }
 
-    public function indexOf($value): ?int
+    public function indexOf(int $value): ?int
     {
         $low = 0;
         $high = count($this->ranges) - 1;
@@ -205,7 +218,7 @@ class DRange implements \Countable
         return null;
     }
 
-    public function intersect($rangeA, $rangeB = null)
+    public function intersect(int|DRange|DRange\SubRange $rangeA, ?int $rangeB = null): self
     {
         $result = new DRange();
         $index = 0;

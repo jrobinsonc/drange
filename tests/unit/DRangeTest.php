@@ -9,12 +9,9 @@ use ReflectionProperty;
  */
 class DRangeTest extends \Codeception\Test\Unit
 {
-    /**
-     * @var \jrdev\UnitTester
-     */
-    protected $tester;
+    protected \jrdev\UnitTester $tester;
 
-    public function testAddSingleNumbers()
+    public function testAddSingleNumbers(): void
     {
         $drange = new DRange(5);
         $this->assertEquals('[ 5 ]', $drange);
@@ -31,7 +28,7 @@ class DRangeTest extends \Codeception\Test\Unit
         $this->assertEquals(4, count($drange));
     }
 
-    public function testAddRanges()
+    public function testAddRanges(): void
     {
         $drange = new DRange(1, 5);
         $this->assertEquals('[ 1-5 ]', $drange);
@@ -48,7 +45,7 @@ class DRangeTest extends \Codeception\Test\Unit
         $this->assertEquals(21, count($drange));
     }
 
-    public function testAddDRangeInstances()
+    public function testAddDRangeInstances(): void
     {
         $drange = new DRange(1, 5);
         $drange->add(15, 20);
@@ -62,7 +59,7 @@ class DRangeTest extends \Codeception\Test\Unit
         $this->assertEquals(22, count($drange));
     }
 
-    public function testAddSubRangeInstances()
+    public function testAddSubRangeInstances(): void
     {
         $drange = new DRange(1, 5);
         $drange->add(3, 11);
@@ -72,7 +69,7 @@ class DRangeTest extends \Codeception\Test\Unit
         $this->assertEquals(20, count($drange));
     }
 
-    public function testSubtractSingleNumbers()
+    public function testSubtractSingleNumbers(): void
     {
         $drange = new DRange(1, 10);
         $drange->subtract(5);
@@ -87,7 +84,7 @@ class DRangeTest extends \Codeception\Test\Unit
         $this->assertEquals(7, count($drange));
     }
 
-    public function testSubtractRanges()
+    public function testSubtractRanges(): void
     {
         $drange = new DRange(1, 100);
         $drange->subtract(5, 15);
@@ -99,7 +96,7 @@ class DRangeTest extends \Codeception\Test\Unit
         $this->assertEquals(78, count($drange));
     }
 
-    public function testSubtractDRangeInstances()
+    public function testSubtractDRangeInstances(): void
     {
         $drange = new DRange(0, 100);
         $drange2 = new DRange(6);
@@ -111,7 +108,7 @@ class DRangeTest extends \Codeception\Test\Unit
         $this->assertEquals(86, count($drange));
     }
 
-    public function testSubtractSubRangeInstances()
+    public function testSubtractSubRangeInstances(): void
     {
         $drange = new DRange(15, 22);
         $drange2 = new DRange\SubRange(6, 17);
@@ -122,7 +119,7 @@ class DRangeTest extends \Codeception\Test\Unit
         $this->assertEquals(5, count($drange));
     }
 
-    public function testIndex()
+    public function testIndex(): void
     {
         $empty = new DRange();
         $this->assertNull($empty->index(0));
@@ -154,7 +151,7 @@ class DRangeTest extends \Codeception\Test\Unit
         $this->assertNull($drange->index(21));
     }
 
-    public function testIndexOf()
+    public function testIndexOf(): void
     {
         $empty = new DRange();
         $this->assertNull($empty->indexOf(0));
@@ -229,7 +226,7 @@ class DRangeTest extends \Codeception\Test\Unit
         $this->assertNull($negative->indexOf(4));
     }
 
-    public function testClone()
+    public function testClone(): void
     {
         $drange = new DRange(0, 9);
         $drange2 = clone($drange);
@@ -239,7 +236,7 @@ class DRangeTest extends \Codeception\Test\Unit
         $this->assertEquals('[ 0-4, 6-9 ]', $drange2);
     }
 
-    public function testCloneAddLeavesOriginalUnchanged()
+    public function testCloneAddLeavesOriginalUnchanged(): void
     {
         $drange = new DRange(0, 9);
         $drange2 = clone($drange);
@@ -249,7 +246,7 @@ class DRangeTest extends \Codeception\Test\Unit
         $this->assertEquals('[ 0-15 ]', $drange2);
     }
 
-    public function testEmptyDRange()
+    public function testEmptyDRange(): void
     {
         $drange = new DRange();
         $this->assertEquals('[  ]', (string)$drange);
@@ -257,7 +254,7 @@ class DRangeTest extends \Codeception\Test\Unit
         $this->assertEquals(0, $drange->count());
     }
 
-    public function testSubtractToEmpty()
+    public function testSubtractToEmpty(): void
     {
         $drange = new DRange(1, 10);
         $drange->subtract(1, 10);
@@ -265,7 +262,7 @@ class DRangeTest extends \Codeception\Test\Unit
         $this->assertEquals(0, count($drange));
     }
 
-    public function testIntersectSingleNumbers()
+    public function testIntersectSingleNumbers(): void
     {
         $drange1 = new DRange(1, 5);
         $drange2 = new DRange(3, 7);
@@ -275,7 +272,7 @@ class DRangeTest extends \Codeception\Test\Unit
         $this->assertEquals(3, count($result));
     }
 
-    public function testIntersectRanges()
+    public function testIntersectRanges(): void
     {
         $drange1 = new DRange(1, 5);
         $drange1->add(10, 15);
@@ -287,7 +284,7 @@ class DRangeTest extends \Codeception\Test\Unit
         $this->assertEquals(6, count($result));
     }
 
-    public function testIntersectDisjoint()
+    public function testIntersectDisjoint(): void
     {
         $drange1 = new DRange(1, 5);
         $drange2 = new DRange(10, 15);
@@ -297,7 +294,7 @@ class DRangeTest extends \Codeception\Test\Unit
         $this->assertEquals(0, count($result));
     }
 
-    public function testIntersectWithSubRange()
+    public function testIntersectWithSubRange(): void
     {
         $drange = new DRange(1, 10);
         $drange->add(20, 30);
@@ -307,7 +304,7 @@ class DRangeTest extends \Codeception\Test\Unit
         $this->assertEquals(12, count($result));
     }
 
-    public function testIntersectWithSingleNumber()
+    public function testIntersectWithSingleNumber(): void
     {
         $drange = new DRange(1, 5);
         $drange->add(10, 15);
@@ -321,7 +318,7 @@ class DRangeTest extends \Codeception\Test\Unit
         $this->assertEquals(1, count($result2));
     }
 
-    public function testCloneSubRangeCannotBeMutated()
+    public function testCloneSubRangeCannotBeMutated(): void
     {
         $drange = new DRange(1, 3);
         $drange2 = clone($drange);
@@ -330,7 +327,7 @@ class DRangeTest extends \Codeception\Test\Unit
         $this->storedRanges($drange2)[0]->low = 2;
     }
 
-    public function testAddedCallerSubRangeCannotBeMutated()
+    public function testAddedCallerSubRangeCannotBeMutated(): void
     {
         $subRange = new SubRange(1, 3);
         $drange = new DRange();
@@ -340,7 +337,7 @@ class DRangeTest extends \Codeception\Test\Unit
         $subRange->low = 2;
     }
 
-    public function testAddedOtherDRangeSubRangeCannotBeMutated()
+    public function testAddedOtherDRangeSubRangeCannotBeMutated(): void
     {
         $source = new DRange(1, 3);
         $target = new DRange();
@@ -350,7 +347,7 @@ class DRangeTest extends \Codeception\Test\Unit
         $this->storedRanges($target)[0]->low = 2;
     }
 
-    public function testAddMultiSubRangeDRanges()
+    public function testAddMultiSubRangeDRanges(): void
     {
         // Disjoint with earlier and interleaved ranges
         $disjoint = (new DRange(10, 15))->add(30, 35);
@@ -397,7 +394,7 @@ class DRangeTest extends \Codeception\Test\Unit
         $this->assertEquals(6, count($empty));
     }
 
-    public function testSubtractMultiSubRangeDRanges()
+    public function testSubtractMultiSubRangeDRanges(): void
     {
         // Disjoint
         $disjoint = (new DRange(10, 15))->add(25, 30);
@@ -458,7 +455,7 @@ class DRangeTest extends \Codeception\Test\Unit
         $this->assertEquals(0, count($empty));
     }
 
-    public function testIntersectMultiSubRangeDRanges()
+    public function testIntersectMultiSubRangeDRanges(): void
     {
         // Does not mutate receiver or operand
         $drange1 = (new DRange(1, 5))->add(10, 15);
