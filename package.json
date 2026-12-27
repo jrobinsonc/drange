@@ -1,0 +1,21 @@
+{
+  "name": "drange",
+  "version": "1.2.0",
+  "private": true,
+  "description": "Release tooling for jrdev/drange.",
+  "type": "module",
+  "packageManager": "pnpm@12.31.0",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "changeset": "changeset",
+    "release:prepare": "node scripts/release-prepare.ts",
+    "release:tag": "node scripts/release-tag.ts",
+    "test": "node --test \"scripts/*.test.ts\""
+  },
+  "devDependencies": {
+    "@changesets/changelog-github": "^2.0.1",
+    "@changesets/cli": "^3.2.0"
+  }
+}

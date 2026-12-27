@@ -180,7 +180,7 @@ $drange->subtract(new SubRange(4, 6));
 
 ## Versioning
 
-DRange follows [Semantic Versioning](https://semver.org). See [CHANGELOG.md](CHANGELOG.md) for the changes in each release, and [RELEASING.md](RELEASING.md) for how releases are cut.
+DRange follows [Semantic Versioning](https://semver.org). See [CHANGELOG.md](CHANGELOG.md) for the changes in each release, and [RELEASING.md](RELEASING.md) for how releases are cut. A pull request with a user-facing change includes a changeset, created with `pnpm changeset`.
 
 ## License
 

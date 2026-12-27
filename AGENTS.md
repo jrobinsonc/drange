@@ -11,3 +11,7 @@ Uses the default five canonical triage labels (`needs-triage`, `needs-info`, `re
 ### Domain docs
 
 Single-context layout (`GLOSSARY.md` and `docs/adr/` at the repo root). See `docs/agents/domain.md`.
+
+### Changesets and releases
+
+User-facing PRs update `README.md` and add a `.changeset/*.md` file (`pnpm changeset`); internal, CI and Dependabot PRs omit changesets. See `RELEASING.md` for SemVer rules and the `release:prepare` / `release:tag` runbook.
