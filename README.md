@@ -39,13 +39,13 @@ use jrdev\DRange\SubRange; // only needed if you use SubRange directly
 ## Quick Start
 
 ```php
-$drange = new DRange(1, 5);   // [ 1-5 ]
-$drange->add(8);               // [ 1-5, 8 ]   gap at 6-7
-$drange->add(6, 7);            // [ 1-8 ]       auto-merged
-$drange->subtract(1, 3);       // [ 4-8 ]
+$drange = new DRange(1, 5); // [ 1-5 ]
+$drange->add(8); // [ 1-5, 8 ] (gap at 6-7)
+$drange->add(6, 7); // [ 1-8 ] (auto-merged)
+$drange->subtract(1, 3); // [ 4-8 ]
 
-echo $drange;           // "[ 4-8 ]"
-echo count($drange);    // 5
+echo $drange; // "[ 4-8 ]"
+echo count($drange); // 5
 ```
 
 ## API Reference
@@ -121,24 +121,24 @@ $available->subtract($blocked);
 ### Positions and values with `index()` and `indexOf()`
 
 ```php
-$drange = new DRange(0, 9);   // 10 values: 0–9
-$drange->add(20, 29);          // 10 more:    20–29
-$drange->add(40, 49);          // 10 more:    40–49
+$drange = new DRange(0, 9); // 10 values: 0–9
+$drange->add(20, 29); // 10 more: 20–29
+$drange->add(40, 49); // 10 more: 40–49
 
-$drange->index(0);   // 0   (1st value)
-$drange->index(15);  // 25  (16th value, 6th in second sub-range)
-$drange->index(25);  // 45  (26th value, 6th in third sub-range)
-$drange->index(55);  // null (out of bounds)
+$drange->index(0); // 0 (1st value)
+$drange->index(15); // 25 (16th value, 6th in second sub-range)
+$drange->index(25); // 45 (26th value, 6th in third sub-range)
+$drange->index(55); // null (out of bounds)
 
-$drange->indexOf(25);  // 15   (the inverse of index())
-$drange->indexOf(15);  // null (15 falls in the gap 10–19)
+$drange->indexOf(25); // 15 (the inverse of index())
+$drange->indexOf(15); // null (15 falls in the gap 10–19)
 ```
 
 ### Counting with native `count()`
 
 ```php
 $drange = new DRange(1, 5);   // 5 values
-$drange->add(10, 15);          // 6 more
+$drange->add(10, 15);         // 6 more
 
 count($drange); // 11
 ```
