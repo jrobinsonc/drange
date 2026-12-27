@@ -15,3 +15,7 @@
 /CLAUDE.md          export-ignore
 /GLOSSARY.md        export-ignore
 /docs               export-ignore
+/.changeset         export-ignore
+/package.json       export-ignore
+/pnpm-lock.yaml     export-ignore
+/scripts            export-ignore

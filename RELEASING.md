@@ -1,31 +1,51 @@
 # Releasing
 
-DRange follows [Semantic Versioning](https://semver.org). The version is defined
-**only by git tags** (`vMAJOR.MINOR.PATCH`); Packagist reads it from there. Do
-not add a `version` field to `composer.json`.
+DRange follows [Semantic Versioning](https://semver.org). Releases are managed
+with [Changesets](https://changesets.dev). Packagist reads the version from git
+tags (`vMAJOR.MINOR.PATCH`), so do not add a `version` field to
+`composer.json`. The `version` in `package.json` only drives the release tooling.
 
-## Choosing the version
+## Requirements
 
-- **MAJOR**: a backwards-incompatible change to the public API.
-- **MINOR**: new functionality, or tightening that only rejects input that was
+- Node.js 22.18 or later and [pnpm](https://pnpm.io) (`pnpm install`)
+- PHP and Composer (`composer install`)
+- [GitHub CLI](https://cli.github.com), signed in (`gh auth login`)
+- [Commit signing](https://docs.github.com/authentication/managing-commit-signature-verification)
+  set up in git, for signed tags
+
+## Pull requests and changesets
+
+A pull request with a user-facing change updates `README.md` and includes a
+changeset, created with `pnpm changeset`. Internal, CI and Dependabot pull
+requests leave it out. Choose the bump:
+
+- **major**: a backwards-incompatible change to the public API.
+- **minor**: new functionality, or tightening that only rejects input that was
   already invalid.
-- **PATCH**: backwards-compatible bug fixes only.
+- **patch**: backwards-compatible bug fixes only.
 
-## Steps
+## Cutting a release
 
-1. On a branch, move the entries under `## [Unreleased]` in `CHANGELOG.md` into
-   a new `## [X.Y.Z] - YYYY-MM-DD` section, and update the compare links at the
-   bottom of the file.
-2. Make sure `composer test` passes, then merge the branch into `master`.
-3. Tag the merge commit and push the tag:
+1. From a clean, up-to-date `master`, prepare the Release PR:
 
    ```bash
-   git checkout master && git pull
-   git tag -a vX.Y.Z -m "vX.Y.Z"
-   git push origin vX.Y.Z
+   pnpm run release:prepare
    ```
 
-4. Create the GitHub release for the tag, using that version's
-   `CHANGELOG.md` section as the release notes. If the `Release` workflow
-   (`.github/workflows/release.yml`) is present, it does this automatically
-   when the tag is pushed. Packagist picks up the new tag automatically.
+   This updates `package.json` and `CHANGELOG.md` from the pending changesets,
+   runs the tests, pushes `release/vX.Y.Z` and opens a pull request.
+
+2. Once CI passes, merge the Release PR. Then tag it:
+
+   ```bash
+   git checkout master && git pull --ff-only
+   pnpm run release:tag
+   ```
+
+   After you confirm, this creates and pushes the signed tag `vX.Y.Z`. The
+   `Release` workflow checks the tag, runs the tests and creates the GitHub
+   release from that version's `CHANGELOG.md` section.
+
+Packagist publishes a version as soon as its tag is pushed, even if the
+`Release` workflow then fails. A released tag is never moved or reused: fix a bad
+release by releasing a new version.

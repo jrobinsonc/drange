@@ -1,0 +1,22 @@
+{
+  "$schema": "https://unpkg.com/@changesets/config@4.1.0/schema.json",
+  "baseBranch": "master",
+  "access": "restricted",
+  "format": false,
+  "changelog": [
+    "@changesets/changelog-github",
+    {
+      "repo": "jrobinsonc/drange"
+    }
+  ],
+  "commit": false,
+  "ignore": [],
+  "fixed": [],
+  "linked": [],
+  "updateInternalDependencies": "patch",
+  "stagedPublishing": false,
+  "privatePackages": {
+    "version": true,
+    "tag": false
+  }
+}
