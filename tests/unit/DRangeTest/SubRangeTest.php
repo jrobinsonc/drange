@@ -5,45 +5,42 @@ use \jrdev\DRange\SubRange;
 
 class SubRangeTest extends \Codeception\Test\Unit
 {
-    /**
-     * @var \jrdev\UnitTester
-     */
-    protected $tester;
+    protected \jrdev\UnitTester $tester;
 
-    public function testInstanciate()
+    public function testInstanciate(): void
     {
         $subRange = new SubRange(5, 7);
         $this->assertEquals('5-7', $subRange);
     }
 
-    public function testInstanciateThrowsOnInvalidRange()
+    public function testInstanciateThrowsOnInvalidRange(): void
     {
         $this->expectException(\UnexpectedValueException::class);
         new SubRange(7, 5);
     }
 
-    public function testCannotMutateLow()
+    public function testCannotMutateLow(): void
     {
         $subRange = new SubRange(5, 7);
         $this->expectException(\Error::class);
         $subRange->low = 1;
     }
 
-    public function testCannotMutateHigh()
+    public function testCannotMutateHigh(): void
     {
         $subRange = new SubRange(5, 7);
         $this->expectException(\Error::class);
         $subRange->high = 10;
     }
 
-    public function testCannotMutateLength()
+    public function testCannotMutateLength(): void
     {
         $subRange = new SubRange(5, 7);
         $this->expectException(\Error::class);
         $subRange->length = 10;
     }
 
-    public function testClone()
+    public function testClone(): void
     {
         $subRange = new SubRange(5, 7);
         $subRange2 = clone($subRange);
@@ -55,13 +52,13 @@ class SubRangeTest extends \Codeception\Test\Unit
         $this->assertEquals('1-10', $subRange2);
     }
 
-    public function testToStringSingleNumber()
+    public function testToStringSingleNumber(): void
     {
         $subRange = new SubRange(5, 5);
         $this->assertEquals('5', (string)$subRange);
     }
 
-    public function testAddTouches()
+    public function testAddTouches(): void
     {
         $subRange1 = new SubRange(1, 5);
         $subRange2 = new SubRange(6, 10);
@@ -78,35 +75,35 @@ class SubRangeTest extends \Codeception\Test\Unit
         $this->assertEquals(10, $addedReverse->high);
     }
 
-    public function testOverlapsPartialLeft()
+    public function testOverlapsPartialLeft(): void
     {
         $subRange1 = new SubRange(5, 10);
         $subRange2 = new SubRange(1, 7);
         $this->assertTrue($subRange1->overlaps($subRange2));
     }
 
-    public function testOverlapsPartialRight()
+    public function testOverlapsPartialRight(): void
     {
         $subRange1 = new SubRange(5, 10);
         $subRange2 = new SubRange(8, 15);
         $this->assertTrue($subRange1->overlaps($subRange2));
     }
 
-    public function testOverlapsFullyInside()
+    public function testOverlapsFullyInside(): void
     {
         $subRange1 = new SubRange(5, 10);
         $subRange2 = new SubRange(6, 9);
         $this->assertTrue($subRange1->overlaps($subRange2));
     }
 
-    public function testOverlapsFullyEncloses()
+    public function testOverlapsFullyEncloses(): void
     {
         $subRange1 = new SubRange(5, 10);
         $subRange2 = new SubRange(1, 15);
         $this->assertTrue($subRange1->overlaps($subRange2));
     }
 
-    public function testOverlapsExactBounds()
+    public function testOverlapsExactBounds(): void
     {
         $subRange1 = new SubRange(5, 10);
 
@@ -117,35 +114,35 @@ class SubRangeTest extends \Codeception\Test\Unit
         $this->assertTrue($subRange1->overlaps($subRangeRight));
     }
 
-    public function testOverlapsNoOverlapLeft()
+    public function testOverlapsNoOverlapLeft(): void
     {
         $subRange1 = new SubRange(5, 10);
         $subRange2 = new SubRange(1, 4);
         $this->assertFalse($subRange1->overlaps($subRange2));
     }
 
-    public function testOverlapsNoOverlapRight()
+    public function testOverlapsNoOverlapRight(): void
     {
         $subRange1 = new SubRange(5, 10);
         $subRange2 = new SubRange(11, 15);
         $this->assertFalse($subRange1->overlaps($subRange2));
     }
 
-    public function testAddDoesNotTouch()
+    public function testAddDoesNotTouch(): void
     {
         $subRange1 = new SubRange(1, 5);
         $subRange2 = new SubRange(7, 10);
         $this->assertNull($subRange1->add($subRange2));
     }
 
-    public function testSubtractDoesNotOverlap()
+    public function testSubtractDoesNotOverlap(): void
     {
         $subRange1 = new SubRange(1, 5);
         $subRange2 = new SubRange(7, 10);
         $this->assertNull($subRange1->subtract($subRange2));
     }
 
-    public function testTouches()
+    public function testTouches(): void
     {
         $range1 = new SubRange(5, 10);
 
