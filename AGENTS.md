@@ -8,6 +8,10 @@ Issues and specs are tracked in GitHub Issues (`jrobinsonc/drange`) via the `gh`
 
 Uses the default five canonical triage labels (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`). See `docs/agents/triage-labels.md`.
 
+### Ticket fields
+
+Before you create, triage, start or finish a ticket, read `docs/agents/ticket-fields.md`.
+
 ### Domain docs
 
 Single-context layout (`GLOSSARY.md` and `docs/adr/` at the repo root). See `docs/agents/domain.md`.
